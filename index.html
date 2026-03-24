@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shokirjon va ❤️ - Taklifnoma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0f0f0f;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--white);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Qulf ekrani (Lock screen) */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .lock-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 10px var(--gold));
+            animation: pulse 2s infinite;
+        }
+
+        /* Asosiy kontent */
+        #main-content {
+            display: none;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: var(--gold);
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .section {
+            padding: 80px 25px;
+            border-bottom: 1px solid #222;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #d4af37, #f4d03f);
+            color: #000;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .card-box {
+            background: #1a1a1a;
+            padding: 25px;
+            border: 1px solid var(--gold);
+            border-radius: 15px;
+            margin: 25px auto;
+            max-width: 320px;
+        }
+
+        #card-number {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .count-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+
+        .count-item span {
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen" onclick="openInvitation()">
+        <div class="lock-icon">🔒</div>
+        <p style="letter-spacing: 3px;">SIZGA TAKLIFNOMA KELDI</p>
+        <small style="opacity: 0.6;">Qulfni bosib, taklifnomani oching</small>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <p style="letter-spacing: 5px; color: var(--gold);">BAXT TO'YI</p>
+            <h1>Shokirjon va ❤️</h1>
+            <p id="wedding-date-text">Sana tez kunda aniq bo'ladi...</p>
+        </header>
+
+        <div class="section">
+            <h3 style="color: var(--gold);">Aziz mehmonimiz!</h3>
+            <p>Hayotimizning unutilmas lahzalarida sizni yonimizda ko'rishdan behad mamnun bo'lamiz.</p>
+        </div>
+
+        <div class="section">
+            <h3 style="color: var(--gold);">TO'YXONA</h3>
+            <p style="font-size: 1.5rem; margin: 10px 0;">"SHAHANDSHOX"</p>
+            <p>Tantanalar saroyi</p>
+            <p><i>Manzil: Namangan viloyati</i></p>
+        </div>
+
+        <div class="section">
+            <h3 style="color: var(--gold);">TO'YONA</h3>
+            <p>Yubormoqchi bo'lganlar uchun karta raqami:</p>
+            <div class="card-box">
+                <p id="card-number">9860 1966 0027 8234</p>
+                <button class="btn" onclick="copyCard()">NUSXALASH</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3 style="color: var(--gold);">KUTILAYOTGAN KUN</h3>
+            <div id="countdown">
+                <div class="count-item"><span id="days">00</span>Kun</div>
+                <div class="count-item"><span id="hours">00</span>Soat</div>
+                <div class="count-item"><span id="mins">00</span>Daq</div>
+            </div>
+        </div>
+
+        <footer style="padding: 50px 0; opacity: 0.5;">
+            <p>Sizni intizorlik bilan kutamiz!</p>
+        </footer>
+    </div>
+
+    <script>
+        function openInvitation() {
+            const lock = document.getElementById('lock-screen');
+            const main = document.getElementById('main-content');
+            
+            lock.style.transform = 'translateY(-100%)';
+            main.style.display = 'block';
+            setTimeout(() => {
+                main.style.opacity = '1';
+            }, 100);
+        }
+
+        function copyCard() {
+            const cardNum = document.getElementById('card-number').innerText;
+            navigator.clipboard.writeText(cardNum).then(() => {
+                alert("Karta raqami nusxalandi: " + cardNum);
+            });
+        }
+
+        // Taymer (Sana aniq bo'lganda yangilashingiz mumkin)
+        const weddingDate = new Date("Dec 31, 2026 18:00:00").getTime();
+        
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }, 1000);
+    </script>
+</body>
+  </html>
+  
